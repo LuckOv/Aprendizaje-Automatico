@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Informe Clasificador Bayesiano</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f8fc;
+      color: #333;
+    }
+    .encabezado {
+      display: flex;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #e3f2fd;
+      border-bottom: 2px solid #90caf9;
+    }
+    .encabezado img {
+      height: 60px;
+      margin-right: 20px;
+    }
+    .encabezado h1 {
+      font-size: 1.2em;
+      color: #0d47a1;
+      margin: 0;
+    }
+    .portada {
+      background-color: #0d47a1;
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .portada h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    .portada p {
+      font-size: 1.2em;
+      margin: 8px 0;
+    }
+    .contenido {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    h2 {
+      color: #0d47a1;
+      border-bottom: 2px solid #bbdefb;
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+    h3 {
+      color: #1565c0;
+      margin-top: 20px;
+    }
+    code, pre {
+      background-color: #e3f2fd;
+      padding: 10px;
+      display: block;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado con isologo -->
+  <div class="encabezado">
+    <img src="../logo.png" alt="Logo Instituto Tecnológico Beltrán">
+    <!--<h1>INSTITUTO TECNOLÓGICO BELTRÁN – Centro de Tecnología e Innovación</h1>-->
+  </div>
+
+  <!-- Portada -->
+  <div class="portada">
+    <h1>TRABAJO PRÁCTICO: Clasificador Bayesiano Naive Bayes</h1>
+    <p><strong>Materia:</strong> Aprendizaje Automático</p>
+    <p><strong>Docente:</strong> Scudero, Yanina Ximena</p>
+    <p><strong>Alumno:</strong> Oviedo, Lucas Nahuel</p>
+    <p><strong>Carrera:</strong> Tecnicatura en Ciencia de Datos e Inteligencia Artificial</p>
+    <p><strong>Institución:</strong> INSTITUTO SUPERIOR DE FORMACIÓN TÉCNICA N° 197</p>
+    <p><strong>Año:</strong> 2025</p>
+  </div>
+
+  <!-- Contenido -->
+  <div class="contenido">
+    <h2>1. Introducción</h2>
+    <p>El clasificador de Naive Bayes es un algoritmo de aprendizaje automático basado en el teorema de Bayes, que asume independencia entre las características. En este informe se presenta la implementación de un clasificador Naive Bayes Multinomial para la clasificación de texto, específicamente para distinguir entre noticias reales y falsas, incluyendo validación cruzada para una evaluación robusta.</p>
+
+    <h2>2. Descripción del Problema</h2>
+    <p>El objetivo es clasificar textos de noticias en dos categorías: "real" o "fake". Se utiliza un conjunto de datos pequeño de ejemplo con 10 noticias etiquetadas para demostrar la implementación del algoritmo.</p>
+
+    <h3>2.1 Dataset de ejemplo</h3>
+    <pre><code>data = {
+    'text': ["El presidente anunció una nueva reforma educativa ", "Descubren que la vacuna convierte a las personas en robots", "La NASA confirma el hallazgo de agua en Marte", "Científicos afirman que la Tierra es plana", "El ministerio de salud lanza campaña contra el dengue", "Celebridades usan crema milagrosa para rejuvenecer 30 años", "Se inaugura el nuevo hospital en la ciudad", "Estudio revela que comer chocolate cura el cáncer", "Gobierno aprueba ley de protección ambiental", "Investigadores aseguran que los teléfonos espían nuestros sueños"],
+    'label': ["real","fake","real","fake","real","fake","real","fake","real","fake"]
+}</code></pre>
+
+    <h2>3. Implementación del Clasificador</h2>
+    <h3>3.1 Preprocesamiento de Texto</h3>
+    <p>Se utiliza CountVectorizer de scikit-learn para convertir el texto en una matriz de frecuencia de términos.</p>
+    <pre><code>vectorizer = CountVectorizer()
+X_train_vectorized = vectorizer.fit_transform(X_train)</code></pre>
+
+    <h3>3.2 Modelo Naive Bayes</h3>
+    <p>Se emplea MultinomialNB, adecuado para datos de frecuencia de palabras.</p>
+    <pre><code>model = MultinomialNB()
+model.fit(X_train_vectorized, y_train)</code></pre>
+
+    <h3>3.3 Validación Cruzada</h3>
+    <p>Para una evaluación más robusta, se implementa validación cruzada con 5 folds estratificados.</p>
+    <pre><code>from sklearn.model_selection import cross_val_score, StratifiedKFold
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(pipeline, X, y, cv=cv, scoring='accuracy')</code></pre>
+
+    <h2>4. Evaluación del Modelo</h2>
+    <h3>4.1 Resultados de Validación Cruzada</h3>
+    <ul>
+      <li>Precisión en cada fold: [0.5, 1., 1., 0.5, 1.]</li>
+      <li>Precisión media: 0.8</li>
+      <li>Desviación estándar: 0.245</li>
+    </ul>
+
+    <h3>4.2 Reporte de Clasificación</h3>
+    <pre><code>              precision    recall  f1-score   support
+
+        fake       1.00      1.00      1.00         2
+        real       1.00      1.00      1.00         2
+
+    accuracy                           1.00         4
+   macro avg       1.00      1.00      1.00         4
+weighted avg       1.00      1.00      1.00         4</code></pre>
+
+    <h3>4.3 Matriz de Confusión</h3>
+    <p>La matriz de confusión muestra el rendimiento del modelo en el conjunto de prueba. En este caso, el modelo clasificó correctamente todas las instancias: 2 noticias reales como reales (verdaderos positivos) y 2 noticias falsas como falsas (verdaderos negativos). No hubo falsos positivos ni falsos negativos.</p>
+    <p>El heatmap visualiza la matriz de confusión, donde los colores más intensos indican valores más altos. Las etiquetas en los ejes representan las clases predichas (Predicted) y verdaderas (True). La diagonal principal muestra las predicciones correctas.</p>
+    <img src="confusion_matrix.png" alt="Matriz de Confusión Heatmap" style="max-width: 100%; height: auto;">
+
+    <h2>5. Predicción en Nuevas Noticias</h2>
+    <p>El modelo se entrena en el conjunto completo de datos para realizar predicciones en nuevas noticias.</p>
+    <pre><code>nuevas_noticias = [
+    "Nuevo estudio demuestra que el café mejora la memoria",
+    "Expertos afirman que los gatos pueden hablar con humanos",
+]
+predicciones = model.predict(nuevas_noticias_vectorized)
+# Resultado: ['fake', 'fake']</code></pre>
+
+    <h2>6. Conclusión</h2>
+    <p>La implementación del clasificador Naive Bayes con validación cruzada proporciona una evaluación confiable del rendimiento. Aunque el conjunto de datos es pequeño, los resultados muestran una precisión media del 80% en validación cruzada y perfecta en el conjunto de prueba. Este enfoque es útil para tareas de clasificación de texto y puede extenderse a conjuntos de datos más grandes para mejorar la generalización.</p>
+  </div>
+
+</body>
+</html>

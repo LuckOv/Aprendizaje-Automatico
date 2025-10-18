@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación del Algoritmo FOIL</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            margin: 2cm;
+            color: #000;
+            background: #fff;
+        }
+        h1 {
+            font-size: 24pt;
+            text-align: center;
+            margin-bottom: 1cm;
+            page-break-after: avoid;
+            border-bottom: 3px solid #ADD8E6;
+            padding-bottom: 0.5cm;
+        }
+        h2 {
+            font-size: 18pt;
+            margin-top: 1cm;
+            margin-bottom: 0.5cm;
+            page-break-after: avoid;
+            background-color: #ADD8E6;        }
+        h3 {
+            font-size: 14pt;
+            margin-top: 0.8cm;
+            margin-bottom: 0.3cm;
+            page-break-after: avoid;
+            border-left: 10px solid #ADD8E6;;
+        }
+        p {
+            margin-bottom: 0.5cm;
+            text-align: justify;
+        }
+        ul, ol {
+            margin-bottom: 0.5cm;
+        }
+        li {
+            margin-bottom: 0.2cm;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+            background: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        pre {
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+            background: #f5f5f5;
+            padding: 0.5cm;
+            border-left: 4px solid #ccc;
+            margin: 0.5cm 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        strong {
+            font-weight: bold;
+        }
+        em {
+            font-style: italic;
+        }
+        .section {
+            margin-bottom: 1cm;
+        }
+        @media print {
+            body {
+                margin: 1cm;
+            }
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Implementación del Algoritmo FOIL</h1>
+
+    <div class="section">
+        <p>Este repositorio contiene una implementación simplificada del algoritmo FOIL (First Order Inductive Learner) en Python, como ejercicio práctico de la materia <strong>Aprendizaje Automático Supervisado</strong>.</p>
+    </div>
+
+    <h2>¿Qué es FOIL?</h2>
+    <div class="section">
+        <p>FOIL es un algoritmo de aprendizaje automático utilizado para la inducción de reglas lógicas a partir de ejemplos positivos y negativos. Se enfoca en encontrar atributos que distinguen claramente los casos positivos de los negativos, generando reglas del tipo "SI condición ENTONCES clase".</p>
+
+        <p>La <strong>Ganancia FOIL</strong> es una métrica utilizada para evaluar qué tan buena es una condición candidata para agregar a una regla, calculada como:</p>
+
+        <pre>FOIL Gain = p * (log₂(p/(p+n)) - log₂(P/(P+N)))</pre>
+
+        <p>Donde:</p>
+        <ul>
+            <li><code>P</code>: Número total de ejemplos positivos</li>
+            <li><code>N</code>: Número total de ejemplos negativos</li>
+            <li><code>p</code>: Ejemplos positivos que cumplen la condición</li>
+            <li><code>n</code>: Ejemplos negativos que cumplen la condición</li>
+        </ul>
+    </div>
+
+    <h2>Contenido del Código (foil.py)</h2>
+
+    <h3>1. Inducción de Reglas Básica</h3>
+    <div class="section">
+        <ul>
+            <li><strong>Datos</strong>: Conjunto de ejemplo con personas y atributos (edad, ocupación, educación, alumno)</li>
+            <li><strong>Algoritmo</strong>: Implementación simplificada que encuentra valores de atributos presentes solo en ejemplos positivos</li>
+            <li><strong>Salida</strong>: Regla inducida para identificar alumnos</li>
+        </ul>
+    </div>
+
+    <h3>2. Cálculo de Ganancia FOIL</h3>
+    <div class="section">
+        <ul>
+            <li><strong>Condición</strong>: <code>ocupacion == "estudiante"</code></li>
+            <li><strong>Cálculos</strong>: Muestra paso a paso P, N, p, n y la ganancia FOIL</li>
+            <li><strong>Resultado</strong>: Valor numérico de la ganancia</li>
+        </ul>
+    </div>
+
+    <h3>3. Ejercicio 1: Empleados en Formación</h3>
+    <div class="section">
+        <ul>
+            <li><strong>Datos</strong>: Empleados con atributos (edad, departamento, nivel_educativo, en_formacion)</li>
+            <li><strong>Objetivo</strong>: Inducir reglas para identificar empleados en formación</li>
+            <li><strong>Análisis</strong>: Comentarios sobre qué atributos son discriminantes</li>
+        </ul>
+    </div>
+
+    <h3>4. Ejercicios de Ganancia FOIL</h3>
+    <div class="section">
+        <ul>
+            <li><strong>Ejercicio con nivel_educativo</strong>: Calcula ganancia para <code>nivel_educativo == "terciario"</code></li>
+            <li><strong>Ejercicio con edad</strong>: Calcula ganancia para <code>edad <= 23</code></li>
+        </ul>
+    </div>
+
+    <h2>Funciones Implementadas</h2>
+
+    <h3><code>inducir_regla(positivos, negativos)</code></h3>
+    <div class="section">
+        <p>Induce una regla simple basada en atributos que distinguen ejemplos positivos de negativos.</p>
+    </div>
+
+    <h3><code>log2_safe(x)</code></h3>
+    <div class="section">
+        <p>Calcula el logaritmo en base 2 de manera segura, retornando -∞ para valores ≤ 0.</p>
+    </div>
+
+    <h2>Cómo Ejecutar</h2>
+    <div class="section">
+        <pre>python foil.py</pre>
+
+        <p>El código imprimirá en consola:</p>
+        <ul>
+            <li>La regla inducida para identificar alumnos</li>
+            <li>Los cálculos de ganancia FOIL con sus valores intermedios</li>
+            <li>Las reglas y ganancias para los ejercicios</li>
+        </ul>
+    </div>
+
+    <h2>Resultados Esperados</h2>
+
+    <h3>Regla Inducida</h3>
+    <div class="section">
+        <pre>Regla inducida para identificar a un alumno:
+- ocupacion debe ser uno de: ['estudiante']
+- educacion debe ser uno de: ['secundaria', 'terciario']</pre>
+    </div>
+
+    <h3>Ganancia FOIL</h3>
+    <div class="section">
+        <pre>P = 5, N = 3
+p = 4, n = 0
+p / (p + n) = 1.000
+P / (P + N) = 0.625
+log2(p / (p + n)) = 0.000
+log2(P / (P + N)) = -0.678
+FOIL Gain = 2.710</pre>
+    </div>
+
+    <h2>Conceptos Practicados</h2>
+    <div class="section">
+        <ul>
+            <li>Inducción de reglas lógicas</li>
+            <li>Cálculo de métricas de ganancia en aprendizaje automático</li>
+            <li>Manejo de datos categóricos y numéricos</li>
+            <li>Aplicación de algoritmos de aprendizaje simbólico</li>
+            <li>Análisis de atributos discriminantes</li>
+        </ul>
+    </div>
+
+    <h2>Archivos Relacionados</h2>
+    <div class="section">
+        <ul>
+            <li><code>foil.py</code>: Implementación principal</li>
+            <li><code>foil.ipynb</code>: Versión en Jupyter Notebook (si existe)</li>
+            <li><code>tp_aprendizaje_automático_supervisado.py</code>: Trabajo práctico relacionado</li>
+        </ul>
+    </div>
+
+    <h2>Referencias</h2>
+    <div class="section">
+        <p>Este ejercicio forma parte del curso de Aprendizaje Automático, Cuarto Cuatrimestre, Carrera de Ciencia de Datos e Inteligencia Artificial.</p>
+    </div>
+</body>
+</html>

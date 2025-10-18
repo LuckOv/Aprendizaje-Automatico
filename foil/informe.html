@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Informe FOIL</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f8fc;
+      color: #333;
+    }
+    .encabezado {
+      display: flex;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #e3f2fd;
+      border-bottom: 2px solid #90caf9;
+    }
+    .encabezado img {
+      height: 60px;
+      margin-right: 20px;
+    }
+    .encabezado h1 {
+      font-size: 1.2em;
+      color: #0d47a1;
+      margin: 0;
+    }
+    .portada {
+      background-color: #0d47a1;
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .portada h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    .portada p {
+      font-size: 1.2em;
+      margin: 8px 0;
+    }
+    .contenido {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    h2 {
+      color: #0d47a1;
+      border-bottom: 2px solid #bbdefb;
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+    h3 {
+      color: #1565c0;
+      margin-top: 20px;
+    }
+    code, pre {
+      background-color: #e3f2fd;
+      padding: 10px;
+      display: block;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado con isologo -->
+  <div class="encabezado">
+    <img src="logo.png" alt="Logo Instituto Tecnológico Beltrán">
+    <!--<h1>INSTITUTO TECNOLÓGICO BELTRÁN – Centro de Tecnología e Innovación</h1>-->
+  </div>
+
+  <!-- Portada -->
+  <div class="portada">
+    <h1>TRABAJO PRÁCTICO: Algoritmo FOIL</h1>
+    <p><strong>Materia:</strong> Aprendizaje Automático</p>
+    <p><strong>Docente:</strong> Scudero, Yanina Ximena</p>
+    <p><strong>Alumno:</strong> Oviedo, Lucas Nahuel</p>
+    <p><strong>Carrera:</strong> Tecnicatura en Ciencia de Datos e Inteligencia Artificial</p>
+    <p><strong>Institución:</strong> INSTITUTO SUPERIOR DE FORMACIÓN TÉCNICA N° 197</p>
+    <p><strong>Año:</strong> 2025</p>
+  </div>
+
+  <!-- Contenido -->
+  <div class="contenido">
+    <h2>1. Introducción</h2>
+    <p>El algoritmo FOIL (First Order Inductive Learner) permite inducir reglas lógicas a partir de ejemplos positivos y negativos. En este informe se presentan dos ejercicios prácticos para aplicar FOIL en la identificación de empleados en formación dentro de una empresa ficticia.</p>
+
+    <h2>2. Ejercicio 1: Identificar empleados en formación</h2>
+    <h3>2.1 Descripción del problema</h3>
+    <p>Se cuenta con un conjunto de datos que describe a empleados mediante los siguientes atributos: edad, departamento, nivel educativo y si están en formación.</p>
+
+    <h3>2.2 Dataset de ejemplo</h3>
+    <pre><code>datos = [
+  {"edad": 22, "departamento": "IT", "nivel_educativo": "terciario", "en_formacion": True},
+  {"edad": 24, "departamento": "IT", "nivel_educativo": "universitario", "en_formacion": True},
+  {"edad": 21, "departamento": "RRHH", "nivel_educativo": "terciario", "en_formacion": True},
+  {"edad": 35, "departamento": "IT", "nivel_educativo": "universitario", "en_formacion": False},
+  {"edad": 40, "departamento": "Finanzas", "nivel_educativo": "maestría", "en_formacion": False},
+  {"edad": 29, "departamento": "RRHH", "nivel_educativo": "universitario", "en_formacion": False},
+  {"edad": 23, "departamento": "IT", "nivel_educativo": "terciario", "en_formacion": True},
+  {"edad": 38, "departamento": "Finanzas", "nivel_educativo": "universitario", "en_formacion": False}
+]</code></pre>
+
+    <h3>2.3 Regla inducida</h3>
+    <pre><code>def regla_inducida(persona):
+    return (
+        persona["nivel_educativo"] == "terciario" and
+        persona["edad"] <= 23
+    )</code></pre>
+
+    <h2>3. Ejercicio 2: Cálculo de FOIL Gain</h2>
+
+    <h3>3.1 Condición: <code>nivel_educativo == 'terciario'</code></h3>
+    <ul>
+      <li>P = 4</li>
+      <li>N = 4</li>
+      <li>p = 3</li>
+      <li>n = 0</li>
+      <li>p / (p + n) = 1.000</li>
+      <li>P / (P + N) = 0.500</li>
+      <li>log₂(p / (p + n)) = 0.000</li>
+      <li>log₂(P / (P + N)) = -1.000</li>
+      <li>FOIL Gain = 3*(0.000 -(-1.000))=3.000</li>
+    </ul>
+
+    <h3>3.2 Condición: <code>edad ≤ 23</code></h3>
+    <ul>
+      <li>P = 4</li>
+      <li>N = 4</li>
+      <li>p = 3</li>
+      <li>n = 0</li>
+      <li>p / (p + n) = 1.000</li>
+      <li>P / (P + N) = 0.500</li>
+      <li>log₂(p / (p + n)) = 0.000</li>
+      <li>log₂(P / (P + N)) = -1.000</li>
+      <li>FOIL Gain = 3*(0.000 -(-1.000))=3.000</li>
+    </ul>
+
+    <h2>5. Fórmula del FOIL Gain</h2>
+    <p>El algoritmo FOIL utiliza la siguiente fórmula para calcular el <strong>FOIL Gain</strong> de una condición:</p>
+    <pre><code>FOIL Gain = p × [log₂(p / (p + n)) − log₂(P / (P + N))]</code></pre>
+    <p>Donde:</p>
+    <ul>
+      <li><strong>P</strong>: número de ejemplos positivos antes de aplicar la condición</li>
+      <li><strong>N</strong>: número de ejemplos negativos antes de aplicar la condición</li>
+      <li><strong>p</strong>: número de ejemplos positivos que cumplen la condición</li>
+      <li><strong>n</strong>: número de ejemplos negativos que cumplen la condición</li>
+    </ul>
+
+    <h2>6. Interpretaciones por condición</h2>
+    <h3>6.1 Condición: <code>nivel_educativo == 'terciario'</code></h3>
+    <p>Esta condición selecciona 3 de los 4 ejemplos positivos y excluye todos los negativos. El FOIL Gain calculado es <strong>3.000</strong>, lo que indica una mejora significativa en la precisión de la regla.</p>
+    <p><strong>Interpretación:</strong> El nivel educativo "terciario" es un atributo altamente discriminante para identificar empleados en formación. Su uso en la regla mejora la cobertura de positivos sin incluir falsos positivos.</p>
+
+    <h3>6.2 Condición: <code>edad ≤ 23</code></h3>
+    <p>Esta condición también selecciona 3 de los 4 ejemplos positivos y excluye todos los negativos. El FOIL Gain calculado es <strong>3.000</strong>, mostrando que esta edad es un criterio perfecto para separar aprendices sin falsos positivos.</p>
+    <p><strong>Interpretación:</strong> La edad ≤ 23 es un criterio útil para identificar aprendices. Aunque no cubre todos los positivos, su precisión es perfecta (sin negativos), lo que la convierte en una condición valiosa para construir reglas lógicas.</p>
+
+    <h2>7. Conclusión</h2>
+    <p>El algoritmo FOIL permite inducir reglas efectivas a partir de atributos discriminantes. Las condiciones analizadas —nivel educativo terciario y edad ≤ 23— permiten identificar correctamente a los empleados en formación sin incluir falsos positivos. Este tipo de análisis es útil en entornos de aprendizaje supervisado y puede aplicarse a otros dominios de clasificación lógica.</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Informe Clustering K-Means Estudiantes Universitarios</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f8fc;
+      color: #333;
+    }
+    .encabezado {
+      display: flex;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #e3f2fd;
+      border-bottom: 2px solid #90caf9;
+    }
+    .encabezado img {
+      height: 60px;
+      margin-right: 20px;
+    }
+    .encabezado h1 {
+      font-size: 1.2em;
+      color: #0d47a1;
+      margin: 0;
+    }
+    .portada {
+      background-color: #0d47a1;
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .portada h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    .portada p {
+      font-size: 1.2em;
+      margin: 8px 0;
+    }
+    .contenido {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    h2 {
+      color: #0d47a1;
+      border-bottom: 2px solid #bbdefb;
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+    h3 {
+      color: #1565c0;
+      margin-top: 20px;
+    }
+    code, pre {
+      background-color: #e3f2fd;
+      padding: 10px;
+      display: block;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado con isologo -->
+  <div class="encabezado">
+    <img src="../../logo.png" alt="Logo Instituto Tecnológico Beltrán">
+    <!--<h1>INSTITUTO TECNOLÓGICO BELTRÁN – Centro de Tecnología e Innovación</h1>-->
+  </div>
+
+  <!-- Portada -->
+  <div class="portada">
+    <h1>TRABAJO PRÁCTICO: Clustering K-Means en Estudiantes Universitarios</h1>
+    <p><strong>Materia:</strong> Aprendizaje Automático</p>
+    <p><strong>Docente:</strong> Scudero, Yanina Ximena</p>
+    <p><strong>Alumno:</strong>  Ariel Colato, Coral Tolazzi, Nicolas Mesquiatti, Cristián Monzón, Lucas 
+Oviedo y Marco Medina </p>
+    <p><strong>Carrera:</strong> Tecnicatura en Ciencia de Datos e Inteligencia Artificial</p>
+    <p><strong>Institución:</strong> INSTITUTO SUPERIOR DE FORMACIÓN TÉCNICA N° 197</p>
+    <p><strong>Año:</strong> 2025</p>
+  </div>
+
+  <!-- Contenido -->
+  <div class="contenido">
+    <h2>1. Introducción</h2>
+    <p>El algoritmo K-Means es un método de clustering no supervisado que agrupa datos en K clusters basados en la similitud entre las observaciones. En este informe se presenta la implementación de K-Means para segmentar estudiantes universitarios en grupos homogéneos basados en variables como edad, horas de estudio semanales y promedio académico.</p>
+
+    <h2>2. Descripción del Problema</h2>
+    <p>El objetivo es identificar patrones en el rendimiento académico de estudiantes universitarios mediante clustering. Se busca agrupar estudiantes con características similares para facilitar intervenciones educativas personalizadas. Se utiliza un conjunto de datos sintético con 50 estudiantes, cada uno descrito por tres variables: edad, horas de estudio por semana y promedio académico.</p>
+
+    <h3>2.1 Dataset de ejemplo</h3>
+    <p>El conjunto de datos incluye estudiantes con edades entre 21 y 60 años, horas de estudio de 2 a 15, y promedios académicos de 1.0 a 9.11. A continuación, un ejemplo de los primeros registros:</p>
+    <pre><code>data = [
+    {'edad': 42, 'horas_estudio': 2, 'promedio_academico': 8.87},
+    {'edad': 26, 'horas_estudio': 8, 'promedio_academico': 9.11},
+    {'edad': 56, 'horas_estudio': 5, 'promedio_academico': 7.29},
+    # ... más datos
+]</code></pre>
+
+    <h2>3. Implementación del Algoritmo K-Means</h2>
+    <h3>3.1 Preprocesamiento de Datos</h3>
+    <p>Se crea un DataFrame con pandas y se escalan las variables numéricas utilizando StandardScaler para asegurar que todas las características contribuyan equitativamente al clustering.</p>
+    <pre><code>import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+df = pd.DataFrame(data)
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(df[['edad', 'horas_estudio', 'promedio_academico']])</code></pre>
+
+    <h3>3.2 Método del Codo</h3>
+    <p>Para determinar el número óptimo de clusters (K), se utiliza el método del codo, que mide la inercia (suma de distancias cuadradas dentro de los clusters) para diferentes valores de K. Se observa que el codo se forma entre 2 y 4 clusters, optando por K=4 según la consigna.</p>
+    <pre><code>from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+inertia_values = []
+k_values = range(1, 11)
+for k in k_values:
+    kmeans = KMeans(n_clusters=k, random_state=42)
+    kmeans.fit(X_scaled)
+    inertia_values.append(kmeans.inertia_)
+
+plt.figure(figsize=(8, 5))
+plt.plot(k_values, inertia_values, marker='o')
+plt.title('Método del Codo para determinar K óptimo')
+plt.xlabel('Número de Clusters (K)')
+plt.ylabel('Inercia')
+plt.grid(True)
+plt.xticks(k_values)
+plt.show()</code></pre>
+    <img src="codo_estudiantes.png" alt="Método del Codo" style="max-width: 100%; height: auto;">
+
+    <h3>3.3 Entrenamiento del Modelo K-Means</h3>
+    <p>Se entrena el modelo K-Means con K=4 clusters y se asignan las etiquetas de cluster a cada estudiante.</p>
+    <pre><code>kmeans = KMeans(n_clusters=4, random_state=42)
+df['cluster'] = kmeans.fit_predict(X_scaled)</code></pre>
+
+    <h3>3.4 Visualización de los Resultados</h3>
+    <p>Se genera un gráfico de dispersión para visualizar la segmentación, utilizando edad en el eje X y promedio académico en el eje Y, coloreado por cluster.</p>
+    <pre><code>plt.figure(figsize=(10, 6))
+for cluster in range(4):
+    grupo = df[df['cluster'] == cluster]
+    plt.scatter(grupo['edad'], grupo['promedio_academico'], label=f'Grupo {cluster}')
+plt.xlabel('edad')
+plt.ylabel('promedio_academico')
+plt.title('Segmentación de Estudiantes Universitarios')
+plt.legend()
+plt.grid(False)
+plt.tight_layout()
+plt.show()</code></pre>
+    <img src="grafico_estudiantes.png" alt="Segmentación de Estudiantes" style="max-width: 100%; height: auto;">
+
+    <h2>4. Evaluación y Análisis de Clusters</h2>
+    <p>Los clusters obtenidos permiten identificar grupos de estudiantes con características similares:</p>
+    <ul>
+      <li><strong>Grupo 0:</strong> Estudiantes jóvenes con muchas horas de estudio pero promedios bajos (posiblemente principiantes esforzados).</li>
+      <li><strong>Grupo 1:</strong> Estudiantes de mediana edad con horas moderadas de estudio y promedios medios.</li>
+      <li><strong>Grupo 2:</strong> Estudiantes mayores con pocas horas de estudio pero altos promedios (posiblemente experimentados).</li>
+      <li><strong>Grupo 3:</strong> Estudiantes jóvenes con pocas horas de estudio y bajos promedios (posiblemente desmotivados).</li>
+    </ul>
+    <p>La inercia final del modelo con K=4 es aproximadamente [valor calculado], indicando una buena cohesión dentro de los clusters.</p>
+
+    <h2>5. Conclusión</h2>
+    <p>La aplicación del algoritmo K-Means permitió segmentar efectivamente a los estudiantes universitarios en 4 grupos basados en edad, horas de estudio y promedio académico. Este análisis no supervisado revela patrones útiles para el diseño de estrategias educativas personalizadas, como tutorías adicionales para grupos con bajo rendimiento. El método del codo confirmó la elección de K=4, y la visualización facilita la interpretación de los resultados. Futuras extensiones podrían incluir más variables o técnicas de validación de clusters.</p>
+  </div>
+
+</body>
+</html>

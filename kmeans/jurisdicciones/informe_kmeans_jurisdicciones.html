@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Informe K-Means Jurisdicciones</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f8fc;
+      color: #333;
+    }
+    .encabezado {
+      display: flex;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #e3f2fd;
+      border-bottom: 2px solid #90caf9;
+    }
+    .encabezado img {
+      height: 60px;
+      margin-right: 20px;
+    }
+    .encabezado h1 {
+      font-size: 1.2em;
+      color: #0d47a1;
+      margin: 0;
+    }
+    .portada {
+      background-color: #0d47a1;
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .portada h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    .portada p {
+      font-size: 1.2em;
+      margin: 8px 0;
+    }
+    .contenido {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    h2 {
+      color: #0d47a1;
+      border-bottom: 2px solid #bbdefb;
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+    h3 {
+      color: #1565c0;
+      margin-top: 20px;
+    }
+    code, pre {
+      background-color: #e3f2fd;
+      padding: 10px;
+      display: block;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado con isologo -->
+  <div class="encabezado">
+    <img src="../logo.png" alt="Logo Instituto Tecnológico Beltrán">
+    <!--<h1>INSTITUTO TECNOLÓGICO BELTRÁN – Centro de Tecnología e Innovación</h1>-->
+  </div>
+
+  <!-- Portada -->
+  <div class="portada">
+    <h1>TRABAJO PRÁCTICO: Clustering K-Means en Jurisdicciones</h1>
+    <p><strong>Materia:</strong> Aprendizaje Automático</p>
+    <p><strong>Docente:</strong> Scudero, Yanina Ximena</p>
+    <p><strong>Alumnos:</strong>  Ariel Colato, Coral Tolazzi, Nicolas Mesquiatti, Cristián Monzón, Lucas 
+Oviedo y Marco Medina  </p>
+    <p><strong>Carrera:</strong> Tecnicatura en Ciencia de Datos e Inteligencia Artificial</p>
+    <p><strong>Institución:</strong> INSTITUTO SUPERIOR DE FORMACIÓN TÉCNICA N° 197</p>
+    <p><strong>Año:</strong> 2025</p>
+  </div>
+
+  <!-- Contenido -->
+  <div class="contenido">
+    <h2>1. Introducción</h2>
+    <p>El algoritmo K-Means es un método de clustering no supervisado utilizado para particionar un conjunto de datos en K grupos o clusters, donde cada observación pertenece al cluster con la media más cercana. En este informe se presenta la implementación de K-Means para agrupar jurisdicciones argentinas basándose en el número de viviendas, utilizando técnicas de preprocesamiento y evaluación para determinar el número óptimo de clusters.</p>
+
+    <h2>2. Descripción del Problema</h2>
+    <p>El objetivo es agrupar las 24 jurisdicciones (provincias y Ciudad Autónoma de Buenos Aires) de Argentina en clusters basados en el número de viviendas. Esto permite identificar patrones regionales y segmentar las jurisdicciones en categorías como pequeñas, medianas y grandes en términos de vivienda.</p>
+
+    <h3>2.1 Dataset</h3>
+    <p>El conjunto de datos incluye 24 jurisdicciones con su respectivo número de viviendas. Los datos son los siguientes:</p>
+    <pre><code>data = [
+    {"jurisdicción": "Ciudad Autónoma de Buenos Aires", "viviendas": 1391258},
+    {"jurisdicción": "Buenos Aires", "viviendas": 5970702},
+    {"jurisdicción": "Catamarca", "viviendas": 131978},
+    {"jurisdicción": "Chaco", "viviendas": 368728},
+    {"jurisdicción": "Chubut", "viviendas": 213317},
+    {"jurisdicción": "Córdoba", "viviendas": 1378237},
+    {"jurisdicción": "Corrientes", "viviendas": 370958},
+    {"jurisdicción": "Entre Ríos", "viviendas": 494473},
+    {"jurisdicción": "Formosa", "viviendas": 194689},
+    {"jurisdicción": "Jujuy", "viviendas": 238141},
+    {"jurisdicción": "La Pampa", "viviendas": 140879},
+    {"jurisdicción": "La Rioja", "viviendas": 124149},
+    {"jurisdicción": "Mendoza", "viviendas": 639467},
+    {"jurisdicción": "Misiones", "viviendas": 420101},
+    {"jurisdicción": "Neuquén", "viviendas": 254545},
+    {"jurisdicción": "Río Negro", "viviendas": 276371},
+    {"jurisdicción": "Salta", "viviendas": 404504},
+    {"jurisdicción": "San Juan", "viviendas": 241436},
+    {"jurisdicción": "San Luis", "viviendas": 182886},
+    {"jurisdicción": "Santa Cruz", "viviendas": 118047},
+    {"jurisdicción": "Santa Fe", "viviendas": 1273460},
+    {"jurisdicción": "Santiago del Estero", "viviendas": 311361},
+    {"jurisdicción": "Tierra del Fuego, Antártida e Islas del Atlántico Sur", "viviendas": 65535},
+    {"jurisdicción": "Tucumán", "viviendas": 493794}
+]</code></pre>
+
+    <h2>3. Implementación del Algoritmo</h2>
+    <h3>3.1 Preprocesamiento de Datos</h3>
+    <p>Se crea un DataFrame con los datos y se escala la variable 'viviendas' utilizando StandardScaler para normalizar los valores.</p>
+    <pre><code>import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+df = pd.DataFrame(data)
+X = df[['viviendas']].values
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)</code></pre>
+
+    <h3>3.2 Método del Codo</h3>
+    <p>Se utiliza el método del codo para determinar el número óptimo de clusters K, evaluando la inercia para valores de K de 1 a 10.</p>
+    <pre><code>from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+inertia_values = []
+k_values = range(1, 11)
+for k in k_values:
+    kmeans = KMeans(n_clusters=k, random_state=42)
+    kmeans.fit(X_scaled)
+    inertia_values.append(kmeans.inertia_)
+
+plt.figure(figsize=(8, 5))
+plt.plot(k_values, inertia_values, marker='o')
+plt.title('Método del Codo para determinar K óptimo')
+plt.xlabel('Número de Clusters (K)')
+plt.ylabel('Inercia')
+plt.grid(True)
+plt.xticks(k_values)
+plt.show()</code></pre>
+    <img src="codo-jurisdicciones.png" alt="Gráfico del Método del Codo" style="width:100%; max-width:600px; margin-top:20px;">
+    <p>La gráfica del método del codo indica que el número óptimo de clusters está entre 2 y 3. Se opta por utilizar 3 clusters.</p>
+
+    <h3>3.3 Entrenamiento del Modelo K-Means</h3>
+    <p>Se entrena el modelo K-Means con 3 clusters y se asignan las etiquetas de cluster al DataFrame.</p>
+    <pre><code>kmeans = KMeans(n_clusters=3, random_state=42)
+df['cluster'] = kmeans.fit_predict(X_scaled)</code></pre>
+
+    <h2>4. Resultados</h2>
+    <h3>4.1 Clusters Obtenidos</h3>
+    <p>Las jurisdicciones se agrupan en 3 clusters basados en el número de viviendas:</p>
+    <ul>
+      <li><strong>Cluster 0:</strong> Jurisdicciones con bajo número de viviendas (pequeñas).</li>
+      <li><strong>Cluster 1:</strong> Jurisdicciones con número medio de viviendas.</li>
+      <li><strong>Cluster 2:</strong> Jurisdicciones con alto número de viviendas (grandes).</li>
+    </ul>
+
+    <h3>4.2 Visualización de Resultados</h3>
+    <p>Se genera un gráfico de dispersión para visualizar la segmentación, con las jurisdicciones en el eje X y el número de viviendas en el eje Y, coloreadas por cluster.</p>
+    <pre><code>plt.figure(figsize=(10, 6))
+for cluster in range(3):
+    grupo = df[df['cluster'] == cluster]
+    plt.scatter(grupo['jurisdicción'], grupo['viviendas'], label=f'Grupo {cluster}')
+plt.xticks(rotation=90)
+plt.xlabel('Jurisdicción')
+plt.ylabel('Viviendas')
+plt.title('Segmentación de Viviendas con K-Means')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()</code></pre>
+    <img src="grafico-jurisdicciones.png" alt="Gráfico de Clusters K-Means" style="width:100%; max-width:800px; margin-top:20px;">
+    <p>El gráfico muestra la distribución de las jurisdicciones en los tres clusters, permitiendo identificar visualmente las agrupaciones.</p>
+
+    <h2>5. Conclusión</h2>
+    <p>La implementación de K-Means permitió segmentar las jurisdicciones argentinas en tres grupos basados en el número de viviendas, utilizando el método del codo para determinar el número óptimo de clusters. Este enfoque es útil para análisis de datos no supervisados y puede aplicarse a otros conjuntos de datos para identificar patrones y agrupaciones naturales. Los resultados muestran una clara diferenciación entre jurisdicciones pequeñas, medianas y grandes, lo que puede ser valioso para estudios demográficos y planificación urbana.</p>
+  </div>
+
+</body>
+</html>
