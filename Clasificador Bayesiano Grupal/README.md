@@ -94,18 +94,9 @@ Clasificador Bayesiano Grupal/
 ├── informe_grooming_naive_bayes.html   # Reporte HTML
 ├── confusion_matrix.png                # Matriz de confusión
 ├── grooming_classifier_report.md       # Reporte adicional
-├── grooming_naive_bayes_improved.ipynb # Versión mejorada
+├── grooming_naive_bayes_improved.ipynb # Versión mejorada con técnicas de procesamiento del lenguaje natural
 └── README.md                           # Este archivo
 ```
-
-## Contribución
-
-Si deseas contribuir:
-1. Haz un fork del repositorio
-2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
-3. Commit tus cambios (`git commit -am 'Agrega nueva funcionalidad'`)
-4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
-5. Abre un Pull Request
 
 ## Licencia
 

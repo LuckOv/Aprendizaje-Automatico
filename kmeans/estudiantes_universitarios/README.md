@@ -65,9 +65,9 @@ El proyecto utiliza un conjunto de datos sintético con 50 estudiantes, cada uno
 
 Se evalúa la inercia para K de 1 a 10 clusters. El análisis sugiere un número óptimo entre 2 y 4 clusters, optando por K=4 según la consigna del trabajo práctico.
 
-## Contribuciones
+## Autor
 
-Si deseas contribuir, por favor abre un issue o envía un pull request.
+- **Lucas Nahuel Oviedo, Ariel Colato, Coral Tolazzi, Nicolas Mesquiatti, Cristián Monzón y Marco Medina** - Desarrollo inicial
 
 ## Licencia
 

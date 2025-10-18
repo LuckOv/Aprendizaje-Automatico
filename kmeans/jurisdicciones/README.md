@@ -71,6 +71,10 @@ Si deseas contribuir, por favor abre un issue o envía un pull request.
 
 Este proyecto está bajo la Licencia MIT.
 
+## Autor
+
+- **Lucas Nahuel Oviedo, Ariel Colato, Coral Tolazzi, Nicolas Mesquiatti, Cristián Monzón y Marco Medina** - Desarrollo inicial
+
 ## Materia
 
 Este proyecto forma parte del curso de Aprendizaje Automático, Tecnicatura en Ciencia de Datos e Inteligencia Artificial, INSTITUTO SUPERIOR DE FORMACIÓN TÉCNICA N° 197.

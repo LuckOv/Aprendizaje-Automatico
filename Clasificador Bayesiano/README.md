@@ -49,6 +49,10 @@ El script imprimirá:
 ## Estructura del Código
 
 - `naive_bayes_individual.py`: Script principal que contiene todo el código del clasificador.
+- `bayesiano.ipynb`: Jupyter Notebook del código del clasificador.
+- `informe_naive_bayes.html`: informe del trabajo en formato html.
+- `informe_naive_bayes_oviedo.pdf`: versión en PDF del informe en formato html.
+
 
 ## Conjunto de Datos
 
@@ -77,3 +81,6 @@ Este proyecto forma parte del curso de Aprendizaje Automático, Tecnicatura en C
 ## Docente
 
 - Scudero, Yanina Ximena
+
+## Declaración de uso de IA
+Este trabajo fue desarrollado con el apoyo de herramientas de inteligencia artificial, utilizadas para asistencia en redacción técnica, generación y corrección de código y revisión estructural. El autor se encargó de supervisar, editar y validar cada parte del contenido generado, asegurando su calidad y pertinencia.
